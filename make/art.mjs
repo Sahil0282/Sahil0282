@@ -1,9 +1,10 @@
-// Draws the banner, the skill tiles and the link buttons into ../art.
+// Draws the banner, the stack, the timeline and the link buttons into ../art.
 // Run: npm install && npm run build
 import fs from 'node:fs';
 import * as icons from 'simple-icons';
 import { pen, width } from './type.mjs';
 import { layers } from './skills.mjs';
+import { timeline } from './timeline.mjs';
 import { save, svg, rect, themes } from './svg.mjs';
 
 const path = (icon) => icons[`si${icon}`].path;
@@ -52,51 +53,89 @@ function banner(theme) {
 banner('light');
 banner('dark');
 
-/* ---- SEMICON: 750 simulation runs, and the 12 the agent keeps ----
-   The figures are the JK flip-flop result in the team's paper: 750 runs to 12
-   tests, 12 of 12 states covered. Which squares stay lit is only a drawing. */
-function semicon(theme) {
-  const { ink, soft, empty, emptyEdge } = themes[theme];
-  const t = pen();
-  const COLS = 75, ROWS = 10, P = 16, S = 12, top = 128;
-  const cell = (c, r) => `M${c * P + 2} ${top + r * P}h${S}v${S}h-${S}z`;
-  const kept = [3, 8, 6, 1, 4, 9, 2, 7, 0, 5, 8, 3].map((r, i) => [3 + i * 6 + (i % 3), r]);
-  const all = (c) => Array.from({ length: ROWS }, (_, r) => cell(c, r)).join('');
-  const columns = Array.from({ length: COLS }, (_, c) => c);
-  const lit = columns.map((c) => `<path d="${all(c)}" style="animation-delay:${(c * 0.022).toFixed(2)}s"/>`).join('');
-  let x = 2;
-  const say = (v, what, fill) => {
-    const out = t.write(v, { f: 'd', s: 76, x, y: 66, fill }) + t.write(what, { s: 20, x: x + 3, y: 98, fill: soft });
-    x += Math.max(width(v, 'd', 76), width(what, 'l', 20));
-    return out;
-  };
-  let head = say('750', 'simulation runs', ink);
-  head += `<path d="M${x + 34} 42h62m-20-20 20 20-20 20" fill="none" stroke="${soft}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  x += 136;
-  head += say('12', 'tests chosen by the agent', '#ff8a3c');
-  x = 1196 - Math.max(width('100%', 'd', 76), width('states still covered', 'l', 20) + 3);
-  head += say('100%', 'states still covered', ink);
-  const css = '.l path{opacity:0;animation:l 14s infinite both}@keyframes l{0%,8%{opacity:1}15%,95%{opacity:0}100%{opacity:1}}';
-  save(`semicon-${theme}`, svg(1200, top + ROWS * P + 4, 'Regression Manager Agent: 750 simulation runs cut to 12 tests, with 100% of the states still covered.', css, t.defs(),
-    `${head}<path d="${columns.map(all).join('')}" fill="${empty}" stroke="${emptyEdge}"/><path d="${kept.map(([c, r]) => cell(c, r)).join('')}" fill="#ff8a3c"/><g class="l" fill="${soft}">${lit}</g>`));
-}
-semicon('light');
-semicon('dark');
+const phoneSuffix = (screen) => (screen === 'phone' ? '-phone' : '');
 
-/* ---- Skill tiles, a bar in the colour of their layer ---- */
-fs.rmSync(new URL('../art/skills', import.meta.url), { recursive: true, force: true });
-fs.mkdirSync(new URL('../art/skills', import.meta.url), { recursive: true });
-export const slug = (s) => s.toLowerCase().replace('++', 'pp').replace(/[^a-z0-9]+/g, '-');
-for (const layer of layers) {
-  for (const [name, icon] of layer.tools) {
-    const t = pen();
-    const s = Math.min(15.5, (15.5 * 90) / width(name, 'l', 15.5));
-    const label = t.write(name, { s, x: 50 - width(name, 'l', s) / 2, y: 79, fill: '#c0c7cb' });
-    save(`skills/${slug(name)}`, svg(100, 100, name, '', t.defs() + '<clipPath id="c"><rect width="100" height="100" rx="12"/></clipPath>',
-      `<g clip-path="url(#c)">${rect(0, 0, 100, 100, '#1b1f22')}${rect(0, 94, 100, 6, layer.colour)}</g><rect x=".75" y=".75" width="98.5" height="98.5" rx="11.25" fill="none" stroke="#3a4146" stroke-width="1.5"/>` +
-      `<g transform="translate(31 17) scale(1.5833)" fill="#eef1f2">${icon[0] === '<' ? icon : `<path d="${path(icon)}"/>`}</g>${label}`));
+/* ---- The stack: one line of tools per layer, no boxes ---- */
+const icon = (id) => (id[0] === '<' ? id : `<path d="${path(id)}"/>`);
+// wide: labels in a column of their own. phone: labels above, bigger type.
+const sizes = {
+  wide: { W: 1200, left: 216, size: 21, mark: 25, gap: 33, line: 46, group: 18, label: 24 },
+  phone: { W: 360, left: 0, size: 15.5, mark: 18, gap: 18, line: 31, group: 17, label: 17 },
+};
+function stack(theme, screen) {
+  const { ink } = themes[theme];
+  const z = sizes[screen], t = pen();
+  let y = 0, body = '';
+  for (const layer of layers) {
+    const colour = layer.colour[theme === 'dark' ? 1 : 0];
+    const phone = !z.left;
+    // A small plate, the same shape as the ones in the banner.
+    const k = z.label / 24, py = y + (phone ? 12 : z.line / 2) - 7 * k;
+    body += `<path transform="translate(0 ${py.toFixed(1)}) scale(${k.toFixed(3)})" d="M0 8.5 13.5 1.5 24 6 10.5 13.5Z" fill="${colour}"/>`;
+    body += t.write(layer.name, { f: 'd', s: z.label, x: 33 * k, y: y + (phone ? 18 : z.line / 2 + z.label * 0.34), fill: ink });
+    if (phone) y += 27;
+    let x = z.left;
+    for (const [name, id] of layer.tools) {
+      const w = z.mark + z.size * 0.42 + width(name, 'l', z.size);
+      if (x > z.left && x + w > z.W) [x, y] = [z.left, y + z.line];
+      body += `<g transform="translate(${x.toFixed(1)} ${(y + (z.line - z.mark) / 2).toFixed(1)}) scale(${(z.mark / 24).toFixed(4)})" fill="${colour}" color="${colour}">${icon(id)}</g>` +
+        t.write(name, { s: z.size, x: x + z.mark + z.size * 0.42, y: y + z.line / 2 + z.size * 0.35, fill: ink });
+      x += w + z.gap;
+    }
+    y += z.line + z.group;
   }
+  save(`stack-${theme}${phoneSuffix(screen)}`, svg(z.W, Math.ceil(y - z.group + 2), `My stack. ${layers.map((l) => `${l.name}: ${l.tools.map(([n]) => n).join(', ')}`).join('. ')}.`, '', t.defs(), body));
 }
+
+/* ---- The timeline: medals for places, a live dot for today's job ---- */
+const medals = { 1: ['#f4b740', '#3d2900'], 2: ['#c3ccd1', '#23292d'], 3: ['#d08a56', '#331a06'] };
+function story(theme, screen) {
+  const { ink, soft, edge } = themes[theme];
+  const live = theme === 'dark' ? '#4fb872' : '#2b8a4d';
+  const page = theme === 'dark' ? '#0d1117' : '#ffffff';
+  const phone = screen === 'phone', t = pen();
+  const W = phone ? 360 : 1200, rail = phone ? 13 : 171, row = phone ? 58 : 62, r = phone ? 12 : 16;
+  let y = 0, nodes = '', words = '', first, last;
+  timeline.forEach((group, g) => {
+    if (g) y += phone ? 8 : 14;
+    if (phone) {
+      words += t.write(String(group.year), { f: 'd', s: 22, x: 40, y: y + 21, fill: ink });
+      y += 32;
+    }
+    group.items.forEach((e, i) => {
+      const cy = y + (phone ? 17 : row / 2);
+      first ??= cy;
+      last = cy;
+      if (!phone && !i) words += t.write(String(group.year), { f: 'd', s: 40, x: 0, y: cy + 14, fill: ink });
+      if (e.place) {
+        const [disc, on] = medals[e.place], n = String(e.place), s = r * 1.25;
+        nodes += `<circle cx="${rail}" cy="${cy}" r="${r + 5}" fill="${page}"/><circle cx="${rail}" cy="${cy}" r="${r}" fill="${disc}"/>` +
+          t.write(n, { f: 'd', s, x: rail - width(n, 'd', s) / 2, y: cy + s * 0.35, fill: on });
+      } else {
+        nodes += `<circle cx="${rail}" cy="${cy}" r="${r}" fill="${page}"/>` +
+          (e.now ? `<circle class="now" cx="${rail}" cy="${cy}" r="${r * 0.5}" fill="${live}"/>` : '') +
+          `<circle cx="${rail}" cy="${cy}" r="${r * (e.now ? 0.5 : 0.4)}" fill="${e.now ? live : edge}"/>`;
+      }
+      const strong = e.place || e.now || e.result === 'Featured';
+      if (phone) {
+        words += t.write(e.title, { f: 'd', s: 17, x: 40, y: cy + 6, fill: ink });
+        const a = t.write(e.result, { f: 'd', s: 13.5, x: 40, y: cy + 27, fill: e.now ? live : ink, track: -0.01 });
+        words += a + t.write(e.where, { s: 13.5, x: 40 + width(e.result, 'd', 13.5, -0.01) + 9, y: cy + 27, fill: soft });
+      } else {
+        const tx = rail + 46;
+        words += t.write(e.title, { f: 'd', s: 26, x: tx, y: cy + 9, fill: ink });
+        words += t.write(e.where, { s: 21, x: tx + width(e.title, 'd', 26) + 18, y: cy + 8.5, fill: soft });
+        words += t.write(e.result, { f: 'd', s: 24, x: W - 4, y: cy + 8.5, fill: e.now ? live : strong ? ink : soft, end: true });
+      }
+      y += row;
+    });
+  });
+  const css = `.now{transform-box:fill-box;transform-origin:center;animation:now 2.8s cubic-bezier(.23,1,.32,1) infinite}@keyframes now{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}`;
+  const says = timeline.map((g) => `${g.year}: ${g.items.map((e) => `${e.title}, ${e.where}, ${e.result}`).join('; ')}`).join('. ');
+  save(`timeline-${theme}${phoneSuffix(screen)}`, svg(W, y, says, css, t.defs(),
+    `<path d="M${rail} ${first}V${last}" stroke="${edge}" stroke-width="2" opacity=".6"/>${nodes}${words}`));
+}
+for (const theme of ['light', 'dark']) for (const screen of ['wide', 'phone']) (stack(theme, screen), story(theme, screen));
 
 /* ---- Link buttons ---- */
 for (const [name, text, main] of [['portfolio', 'See my work', true], ['linkedin', 'LinkedIn'], ['leetcode', 'LeetCode, 150+ solved'], ['contact', 'Get in touch']]) {
