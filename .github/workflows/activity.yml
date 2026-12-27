@@ -1,0 +1,27 @@
+name: Activity picture
+on:
+  schedule:
+    - cron: '20 3 * * 1' # Mondays, 8:50 in Pune
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-fund --no-audit
+        working-directory: make
+      - run: npm run activity
+        working-directory: make
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet -- art && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Redraw the activity picture' -- art
+          git push
