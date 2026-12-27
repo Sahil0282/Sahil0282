@@ -52,6 +52,37 @@ function banner(theme) {
 banner('light');
 banner('dark');
 
+/* ---- SEMICON: 750 simulation runs, and the 12 the agent keeps ----
+   The figures are the JK flip-flop result in the team's paper: 750 runs to 12
+   tests, 12 of 12 states covered. Which squares stay lit is only a drawing. */
+function semicon(theme) {
+  const { ink, soft, empty, emptyEdge } = themes[theme];
+  const t = pen();
+  const COLS = 75, ROWS = 10, P = 16, S = 12, top = 128;
+  const cell = (c, r) => `M${c * P + 2} ${top + r * P}h${S}v${S}h-${S}z`;
+  const kept = [3, 8, 6, 1, 4, 9, 2, 7, 0, 5, 8, 3].map((r, i) => [3 + i * 6 + (i % 3), r]);
+  const all = (c) => Array.from({ length: ROWS }, (_, r) => cell(c, r)).join('');
+  const columns = Array.from({ length: COLS }, (_, c) => c);
+  const lit = columns.map((c) => `<path d="${all(c)}" style="animation-delay:${(c * 0.022).toFixed(2)}s"/>`).join('');
+  let x = 2;
+  const say = (v, what, fill) => {
+    const out = t.write(v, { f: 'd', s: 76, x, y: 66, fill }) + t.write(what, { s: 20, x: x + 3, y: 98, fill: soft });
+    x += Math.max(width(v, 'd', 76), width(what, 'l', 20));
+    return out;
+  };
+  let head = say('750', 'simulation runs', ink);
+  head += `<path d="M${x + 34} 42h62m-20-20 20 20-20 20" fill="none" stroke="${soft}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  x += 136;
+  head += say('12', 'tests chosen by the agent', '#ff8a3c');
+  x = 1196 - Math.max(width('100%', 'd', 76), width('states still covered', 'l', 20) + 3);
+  head += say('100%', 'states still covered', ink);
+  const css = '.l path{opacity:0;animation:l 14s infinite both}@keyframes l{0%,8%{opacity:1}15%,95%{opacity:0}100%{opacity:1}}';
+  save(`semicon-${theme}`, svg(1200, top + ROWS * P + 4, 'Regression Manager Agent: 750 simulation runs cut to 12 tests, with 100% of the states still covered.', css, t.defs(),
+    `${head}<path d="${columns.map(all).join('')}" fill="${empty}" stroke="${emptyEdge}"/><path d="${kept.map(([c, r]) => cell(c, r)).join('')}" fill="#ff8a3c"/><g class="l" fill="${soft}">${lit}</g>`));
+}
+semicon('light');
+semicon('dark');
+
 /* ---- Skill tiles, a bar in the colour of their layer ---- */
 fs.rmSync(new URL('../art/skills', import.meta.url), { recursive: true, force: true });
 fs.mkdirSync(new URL('../art/skills', import.meta.url), { recursive: true });

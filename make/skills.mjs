@@ -12,7 +12,7 @@ export const layers = [
   { name: 'Server', colour: '#8cc9ea', tools: [['Node.js', 'Nodedotjs'], ['Express', 'Express'], ['FastAPI', 'Fastapi'], ['Django', 'Django']] },
   { name: 'AI', colour: '#ff8a3c', tools: [['LangChain', 'Langchain'], ['LangGraph', 'Langgraph'], ['FAISS', neighbours], ['Ollama', 'Ollama'], ['Gemini', 'Googlegemini'], ['scikit-learn', 'Scikitlearn'], ['Claude Code', 'Claudecode'], ['MCP', 'Modelcontextprotocol']] },
   { name: 'Data', colour: '#3fa564', tools: [['MongoDB', 'Mongodb'], ['PostgreSQL', 'Postgresql'], ['MySQL', 'Mysql'], ['Firebase', 'Firebase']] },
-  { name: 'Languages', colour: '#7d878d', tools: [['JavaScript', 'Javascript'], ['Python', 'Python'], ['C++', 'Cplusplus']] },
+  { name: 'Languages', colour: '#7d878d', tools: [['JavaScript', 'Javascript'], ['Python', 'Python'], ['Java', 'Openjdk'], ['C', 'C'], ['C++', 'Cplusplus'], ['PHP', 'Php']] },
   { name: 'Tools', colour: '#7d878d', tools: [['Git', 'Git'], ['GitHub', 'Github'], ['Docker', 'Docker'], ['Linux', 'Linux'], ['Postman', 'Postman'], ['Vitest', 'Vitest']] },
   { name: 'Cloud', colour: '#7d878d', tools: [['AWS', cloud], ['Vercel', 'Vercel'], ['Netlify', 'Netlify']] },
 ];
