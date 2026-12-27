@@ -16,6 +16,23 @@
 
 I build web apps and AI tools that make complicated systems easy to read. **Open to software engineering internships and entry-level roles.**
 
+## Featured at SEMICON India 2026
+
+<p>
+  <a href="https://github.com/VedantChandore/Regression-Manager-Agent-AI-Powered-VLSI-Regression-Test-Selection-System">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="art/semicon-dark.svg">
+      <img src="art/semicon-light.svg" width="100%" alt="750 simulation runs cut to 12 tests chosen by the agent, with 100% of the states still covered">
+    </picture>
+  </a>
+</p>
+
+**Regression Manager Agent**, New Delhi. Before a chip is made, its design goes through hundreds of simulations, and many of them check the same thing. Our agent finds the few that matter. On a JK flip-flop it cut 750 runs to 12 and still covered every state.
+
+I built it with [Vedant Chandore](https://github.com/VedantChandore), [Sai Sinare](https://github.com/Saisinare) and our team at VIT Pune, and I'm a co-author of the paper. We did the integration together on one college computer, the one with Synopsys VCS.
+
+[**Code**](https://github.com/VedantChandore/Regression-Manager-Agent-AI-Powered-VLSI-Regression-Test-Selection-System) · Python, SystemVerilog, UVM, Qwen3-8B
+
 ## Me, as a Dockerfile
 
 ```dockerfile
@@ -88,7 +105,10 @@ CMD ["make", "opaque", "systems", "legible"]
     <td>
       <img src="art/skills/javascript.svg" width="76" alt="JavaScript">
       <img src="art/skills/python.svg" width="76" alt="Python">
+      <img src="art/skills/java.svg" width="76" alt="Java">
+      <img src="art/skills/c.svg" width="76" alt="C">
       <img src="art/skills/cpp.svg" width="76" alt="C++">
+      <img src="art/skills/php.svg" width="76" alt="PHP">
     </td>
   </tr>
   <tr>
@@ -123,16 +143,29 @@ The full tour, with live demos, is on [sahildhawane.in](https://www.sahildhawane
 | [**RoadRakshak**](https://github.com/VedantChandore/RoadRakshak) | Scores highways by condition. Team project; I built the scoring engine | **16,312** road segments scored |
 | [**Natter**](https://github.com/Sahil0282/flutter_chat_app) | Real-time chat for the web and Android, built to learn Flutter | **66** tests, 28 of them on who may read what |
 
-## Timeline
+## Experience
 
 | When | What |
 | --- | --- |
 | Since&nbsp;Jul&nbsp;2026 | **Full-stack developer intern, Kadlag Investment.** I build and extend the client management system the business runs on, plus internal web apps |
-| 2026 | Certificates: [IBM Full Stack Software Developer](https://drive.google.com/file/d/1pkpOC__nmGYTB7NQTiyX_-jSm4NIstLz/view?usp=sharing) and [Full Stack Web Development](https://drive.google.com/file/d/1NPI5Ng3WmDFZm5UZp_txQ0F88oPYMCJJ/view?usp=sharing) (100xDevs) |
-| 2025 | **3rd place**, [Impetus & Concepts '25](https://drive.google.com/file/d/1zy7BjGVv65gShXb70jcNJrTJOOPq7D7A/view?usp=sharing), machine learning, PICT Pune |
-| 2024 | **2nd place**, [Ignited Innovators of India](https://drive.google.com/file/d/1B85d8J9fSfAymtZOh_uYy3UzNieNuYcs/view?usp=sharing), entrepreneurship, COEP Pune |
-| 2024 | Diploma in Computer Technology, Amrutvahini Polytechnic, 91.49% |
-| 2023 | **Web development intern, NP IT Solutions**, with the [Best Performer Award](https://drive.google.com/file/d/1Pj8MgL_YLJMxdyaQbKfr3dFufqGqgNpN/view?usp=sharing) |
+| Jun&nbsp;to&nbsp;Jul&nbsp;2023 | **Web development intern, NP IT Solutions.** I built responsive websites and finished with the [Best Performer Award](https://drive.google.com/file/d/1Pj8MgL_YLJMxdyaQbKfr3dFufqGqgNpN/view?usp=sharing) |
+
+## Hackathons and competitions
+
+| Event | Result |
+| --- | --- |
+| [**Impetus & Concepts '25**](https://drive.google.com/file/d/1zy7BjGVv65gShXb70jcNJrTJOOPq7D7A/view?usp=sharing), PICT Pune | **3rd place**, machine learning |
+| [**Ignited Innovators of India (i2i) 2024**](https://drive.google.com/file/d/1B85d8J9fSfAymtZOh_uYy3UzNieNuYcs/view?usp=sharing), COEP Pune | **2nd place**, entrepreneurship |
+| **AmrutFest**, Amrutvahini Polytechnic | Took part |
+
+## Study and certificates
+
+| When | What |
+| --- | --- |
+| Until&nbsp;May&nbsp;2027 | B.Tech, Electronics and Telecommunication, VIT Pune. CGPA 8.89 |
+| 2024 | Diploma in Computer Technology, Amrutvahini Polytechnic. 91.49% |
+| 2026 | [IBM Full Stack Software Developer](https://drive.google.com/file/d/1pkpOC__nmGYTB7NQTiyX_-jSm4NIstLz/view?usp=sharing), Coursera |
+| 2026 | [Full Stack Web Development](https://drive.google.com/file/d/1NPI5Ng3WmDFZm5UZp_txQ0F88oPYMCJJ/view?usp=sharing), 100xDevs |
 
 ## The last year
 
