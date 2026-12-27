@@ -1,0 +1,7 @@
+{
+  "name": "profile-art",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node art.mjs", "activity": "node activity.mjs" },
+  "dependencies": { "opentype.js": "^1.3.4", "simple-icons": "^16.0.0" }
+}
