@@ -63,7 +63,7 @@ for (const layer of layers) {
     const label = t.write(name, { s, x: 50 - width(name, 'l', s) / 2, y: 79, fill: '#c0c7cb' });
     save(`skills/${slug(name)}`, svg(100, 100, name, '', t.defs() + '<clipPath id="c"><rect width="100" height="100" rx="12"/></clipPath>',
       `<g clip-path="url(#c)">${rect(0, 0, 100, 100, '#1b1f22')}${rect(0, 94, 100, 6, layer.colour)}</g><rect x=".75" y=".75" width="98.5" height="98.5" rx="11.25" fill="none" stroke="#3a4146" stroke-width="1.5"/>` +
-      `<path transform="translate(31 17) scale(1.5833)" fill="#eef1f2" d="${path(icon)}"/>${label}`));
+      `<g transform="translate(31 17) scale(1.5833)" fill="#eef1f2">${icon[0] === '<' ? icon : `<path d="${path(icon)}"/>`}</g>${label}`));
   }
 }
 

@@ -41,11 +41,15 @@ CMD ["make", "opaque", "systems", "legible"]
     <td><b>Interface</b></td>
     <td>
       <img src="art/skills/react.svg" width="76" alt="React">
+      <img src="art/skills/next-js.svg" width="76" alt="Next.js">
       <img src="art/skills/tailwind.svg" width="76" alt="Tailwind">
+      <img src="art/skills/html.svg" width="76" alt="HTML">
+      <img src="art/skills/css.svg" width="76" alt="CSS">
+      <img src="art/skills/bootstrap.svg" width="76" alt="Bootstrap">
+      <img src="art/skills/flutter.svg" width="76" alt="Flutter">
       <img src="art/skills/vite.svg" width="76" alt="Vite">
       <img src="art/skills/react-flow.svg" width="76" alt="React Flow">
       <img src="art/skills/leaflet.svg" width="76" alt="Leaflet">
-      <img src="art/skills/flutter.svg" width="76" alt="Flutter">
     </td>
   </tr>
   <tr>
@@ -54,11 +58,16 @@ CMD ["make", "opaque", "systems", "legible"]
       <img src="art/skills/node-js.svg" width="76" alt="Node.js">
       <img src="art/skills/express.svg" width="76" alt="Express">
       <img src="art/skills/fastapi.svg" width="76" alt="FastAPI">
+      <img src="art/skills/django.svg" width="76" alt="Django">
     </td>
   </tr>
   <tr>
     <td><b>AI</b></td>
     <td>
+      <img src="art/skills/langchain.svg" width="76" alt="LangChain">
+      <img src="art/skills/langgraph.svg" width="76" alt="LangGraph">
+      <img src="art/skills/faiss.svg" width="76" alt="FAISS">
+      <img src="art/skills/ollama.svg" width="76" alt="Ollama">
       <img src="art/skills/gemini.svg" width="76" alt="Gemini">
       <img src="art/skills/scikit-learn.svg" width="76" alt="scikit-learn">
       <img src="art/skills/claude-code.svg" width="76" alt="Claude Code">
@@ -69,6 +78,7 @@ CMD ["make", "opaque", "systems", "legible"]
     <td><b>Data</b></td>
     <td>
       <img src="art/skills/mongodb.svg" width="76" alt="MongoDB">
+      <img src="art/skills/postgresql.svg" width="76" alt="PostgreSQL">
       <img src="art/skills/mysql.svg" width="76" alt="MySQL">
       <img src="art/skills/firebase.svg" width="76" alt="Firebase">
     </td>
@@ -84,10 +94,20 @@ CMD ["make", "opaque", "systems", "legible"]
   <tr>
     <td><b>Tools</b></td>
     <td>
-      <img src="art/skills/docker.svg" width="76" alt="Docker">
       <img src="art/skills/git.svg" width="76" alt="Git">
+      <img src="art/skills/github.svg" width="76" alt="GitHub">
+      <img src="art/skills/docker.svg" width="76" alt="Docker">
       <img src="art/skills/linux.svg" width="76" alt="Linux">
+      <img src="art/skills/postman.svg" width="76" alt="Postman">
       <img src="art/skills/vitest.svg" width="76" alt="Vitest">
+    </td>
+  </tr>
+  <tr>
+    <td><b>Cloud</b></td>
+    <td>
+      <img src="art/skills/aws.svg" width="76" alt="AWS">
+      <img src="art/skills/vercel.svg" width="76" alt="Vercel">
+      <img src="art/skills/netlify.svg" width="76" alt="Netlify">
     </td>
   </tr>
 </table>
